@@ -1,7 +1,6 @@
 const menuButton = document.querySelector('.menu-toggle');
 const nav = document.querySelector('.nav');
 const progress = document.querySelector('.progress');
-const hero = document.querySelector('.hero');
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 function closeMenu() {
@@ -26,10 +25,6 @@ let scrollFrame = 0;
 function renderScroll() {
   const max = document.documentElement.scrollHeight - innerHeight;
   progress.style.width = `${max > 0 ? scrollY / max * 100 : 0}%`;
-  if (!reduceMotion.matches && scrollY < innerHeight * 1.5) {
-    hero.style.setProperty('--hero-y', `${Math.min(scrollY, innerHeight)}px`);
-    hero.style.setProperty('--scroll-turn', `${Math.min(scrollY, innerHeight) * .16}deg`);
-  }
   scrollFrame = 0;
 }
 addEventListener('scroll', () => {
@@ -37,27 +32,6 @@ addEventListener('scroll', () => {
 }, { passive: true });
 addEventListener('resize', renderScroll, { passive: true });
 renderScroll();
-
-if (matchMedia('(hover:hover) and (pointer:fine)').matches && !reduceMotion.matches) {
-  hero.addEventListener('pointermove', event => {
-    const bounds = hero.getBoundingClientRect();
-    hero.style.setProperty('--pointer-x', `${event.clientX - bounds.left}px`);
-    hero.style.setProperty('--pointer-y', `${event.clientY - bounds.top}px`);
-  }, { passive: true });
-  const portrait = document.querySelector('.portrait-wrap');
-  const portraitFrame = portrait.querySelector('.portrait-frame');
-  portrait.addEventListener('pointermove', event => {
-    const bounds = portrait.getBoundingClientRect();
-    const x = (event.clientX - bounds.left) / bounds.width - .5;
-    const y = (event.clientY - bounds.top) / bounds.height - .5;
-    portraitFrame.style.setProperty('--tilt-x', `${-y * 12}deg`);
-    portraitFrame.style.setProperty('--tilt-y', `${x * 12}deg`);
-  }, { passive: true });
-  portrait.addEventListener('pointerleave', () => {
-    portraitFrame.style.setProperty('--tilt-x', '0deg');
-    portraitFrame.style.setProperty('--tilt-y', '0deg');
-  });
-}
 
 const revealElements = [...document.querySelectorAll('[data-reveal]')];
 revealElements.forEach((element, index) => {
@@ -87,4 +61,67 @@ if ('IntersectionObserver' in window) {
     });
   }, { rootMargin: '-32% 0px -56% 0px' });
   sections.forEach(section => sectionObserver.observe(section));
+}
+
+const projectCarousel = document.querySelector('.project-carousel');
+if (projectCarousel) {
+  const panels = [...projectCarousel.querySelectorAll('.project-panel')];
+  const tabs = [...document.querySelectorAll('[data-project-tab]')];
+  const count = document.querySelector('.project-count');
+  const previous = document.querySelector('.project-prev');
+  const next = document.querySelector('.project-next');
+  let active = 0;
+  let frame = 0;
+
+  function updateProject(index, shouldScroll = false) {
+    active = Math.max(0, Math.min(panels.length - 1, index));
+    tabs.forEach((tab, tabIndex) => tab.setAttribute('aria-pressed', String(tabIndex === active)));
+    count.textContent = `${active + 1} / ${panels.length}`;
+    previous.disabled = active === 0;
+    next.disabled = active === panels.length - 1;
+    if (shouldScroll) {
+      const panel = panels[active];
+      const left = panel.getBoundingClientRect().left - projectCarousel.getBoundingClientRect().left + projectCarousel.scrollLeft;
+      projectCarousel.scrollTo({ left, behavior: reduceMotion.matches ? 'instant' : 'smooth' });
+    }
+  }
+
+  tabs.forEach((tab, index) => tab.addEventListener('click', () => updateProject(index, true)));
+  previous.addEventListener('click', () => updateProject(active - 1, true));
+  next.addEventListener('click', () => updateProject(active + 1, true));
+  projectCarousel.addEventListener('keydown', event => {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    updateProject(active + (event.key === 'ArrowRight' ? 1 : -1), true);
+  });
+  projectCarousel.addEventListener('scroll', () => {
+    if (frame) return;
+    frame = requestAnimationFrame(() => {
+      const edge = projectCarousel.getBoundingClientRect().left;
+      let nearest = 0;
+      let distance = Infinity;
+      panels.forEach((panel, index) => {
+        const current = Math.abs(panel.getBoundingClientRect().left - edge);
+        if (current < distance) { distance = current; nearest = index; }
+      });
+      updateProject(nearest);
+      frame = 0;
+    });
+  }, { passive: true });
+
+  let drag = null;
+  projectCarousel.addEventListener('pointerdown', event => {
+    if (event.pointerType !== 'mouse' || event.target.closest('a, button')) return;
+    drag = { x: event.clientX, left: projectCarousel.scrollLeft };
+    projectCarousel.setPointerCapture(event.pointerId);
+    projectCarousel.classList.add('dragging');
+  });
+  projectCarousel.addEventListener('pointermove', event => {
+    if (!drag) return;
+    projectCarousel.scrollLeft = drag.left - (event.clientX - drag.x);
+  });
+  const endDrag = () => { drag = null; projectCarousel.classList.remove('dragging'); };
+  projectCarousel.addEventListener('pointerup', endDrag);
+  projectCarousel.addEventListener('pointercancel', endDrag);
+  updateProject(0);
 }
