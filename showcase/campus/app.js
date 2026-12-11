@@ -948,7 +948,7 @@ function render() {
   }
   if (routeChanged) {
     const pg = app.querySelector('.page');
-    if (pg) { pg.classList.add('page-enter'); setTimeout(() => pg.classList.remove('page-enter'), 480); }
+    if (pg) { pg.classList.add('page-enter'); setTimeout(() => pg.classList.remove('page-enter'), 400); }
   }
   renderTabbar();
   const backTop = document.querySelector('#backTop');

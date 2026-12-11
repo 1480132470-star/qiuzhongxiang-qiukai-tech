@@ -158,3 +158,80 @@
 }
 @media(max-width:560px){.project-switcher span{display:none}.project-switcher button{min-height:50px;text-align:center}.project-switcher strong{font-size:clamp(.73rem,3.2vw,.88rem)}.enterprise-concept-top{gap:8px;padding:8px 10px;font-size:.56rem}.enterprise-concept-hero strong{font-size:1.5rem}.project-value{font-size:.8rem}}
 @media(prefers-reduced-motion:reduce){.project-carousel{scroll-behavior:auto}.project-switcher button,.project-panel,.project-phone-preview,.dustech-window,.project-actions a,.project-controls button,.project-quicklinks a,.project-dialog[open]{transition:none;animation:none}}
+
+/* Each project has one brief purpose and two clear destinations. */
+.project-panel{cursor:default}
+.project-result{max-width:510px;margin:0 0 28px;color:#597087;font-size:.96rem;line-height:1.7}
+.project-panel-copy{justify-content:center}
+.project-panel-copy .project-summary{margin-bottom:10px}
+.project-actions{width:100%;margin-top:16px}
+.project-actions a{min-width:148px;text-align:center;text-decoration:none}
+.project-controls span{color:#a9bfd2;font-size:.8rem;letter-spacing:.03em}
+@keyframes project-cube-arrive{
+  0%{opacity:.74;filter:brightness(.92);transform:perspective(1100px) rotateY(-14deg) scale(.96)}
+  62%{opacity:1;filter:brightness(1.04);transform:perspective(1100px) rotateY(3deg) scale(1.012)}
+  100%{opacity:1;filter:brightness(1);transform:perspective(1100px) rotateY(0) scale(1)}
+}
+.project-panel.project-arrive{animation:project-cube-arrive .42s cubic-bezier(.2,.85,.26,1) both}
+
+@media(max-width:700px){
+  .projects{height:100svh;min-height:560px;padding:76px 0 12px;scroll-margin-top:0}
+  .projects>.container{display:flex;height:100%;min-height:0;flex-direction:column}
+  .projects-intro{flex:none;margin-bottom:9px}
+  .projects .kicker{display:none}
+  .projects-intro .section-title{font-size:clamp(1.65rem,7vw,2.2rem);line-height:1.1}
+  .projects-intro>p{margin:5px 0 0;color:#c5d5e4;font-size:.78rem;line-height:1.4}
+  .project-switcher{flex:none;gap:6px;margin-bottom:8px}
+  .project-switcher button{min-height:39px;padding:6px 5px;border-radius:9px;text-align:center}
+  .project-switcher strong{font-size:clamp(.69rem,3vw,.84rem)}
+  .project-switcher span{display:none}
+  .project-carousel{flex:1;min-height:0;align-items:stretch;gap:12px;padding:0 0 3px;perspective:1100px}
+  .project-carousel:after{flex-basis:16px}
+  .project-panel{display:flex;height:100%;min-height:0;flex:0 0 calc(100% - 16px);flex-direction:column;border-radius:18px;transform:perspective(1100px) rotateY(var(--card-turn,0deg)) scale(var(--card-scale,1));transition:transform .12s ease,border-color .16s,box-shadow .16s;backface-visibility:hidden}
+  .project-panel-copy{display:flex;flex:1;min-height:0;flex-direction:column;align-items:start;justify-content:center;overflow:hidden;padding:clamp(11px,2vh,19px) clamp(14px,4vw,23px)}
+  .project-eyebrow{margin-bottom:3px;font-size:.63rem}
+  .project-panel h3{margin:0 0 6px;font-size:clamp(1.58rem,6vw,2.1rem);line-height:1.12}
+  .project-summary,.project-panel-copy .project-summary{margin:0 0 8px;font-size:.84rem;line-height:1.48}
+  .project-result{margin:0 0 9px;font-size:.75rem;line-height:1.48}
+  .project-actions{flex-wrap:nowrap;gap:7px;margin-top:10px}
+  .project-actions a{flex:1;min-width:0;min-height:41px;padding:7px 6px;border-radius:9px;font-size:.76rem;white-space:nowrap}
+  .project-footnote{margin:7px 0 0;font-size:.65rem;line-height:1.35}
+  .project-art{order:-1;flex:0 0 clamp(108px,49%,300px);height:auto;min-height:0;max-height:none;border-top:0;border-bottom:1px solid #dbe5ee;border-left:0}
+  .art-caption{top:9px;left:10px;padding:3px 7px;font-size:.58rem}
+  .project-art-campus{gap:0}
+  .project-phone-preview{align-self:center;width:clamp(95px,30vw,155px);height:clamp(140px,37vh,255px);margin:24px 0 -28px;padding:4px 4px 0;border-width:3px;border-radius:17px 17px 0 0}
+  .project-phone-preview img{border-radius:10px 10px 0 0}
+  .campus-art-tags{display:none}
+  .project-art-dustech{padding:28px 12px 9px}
+  .dustech-window{width:min(83%,350px);height:100%;border-radius:9px}
+  .dustech-window-bar{height:21px;padding:0 8px}.dustech-window-bar span{font-size:7px}
+  .dustech-window-body{min-height:0;height:calc(100% - 21px);padding:9px 13px}
+  .dustech-window-logo{width:64px}.dustech-window-body strong{margin-top:9px;font-size:clamp(.95rem,4vw,1.5rem)}
+  .dustech-window-product{right:7%;bottom:-8px;width:31%;max-height:100%}
+  .project-art-enterprise{padding:29px 12px 9px}
+  .enterprise-concept{width:min(83%,350px);height:100%;border-radius:9px}
+  .enterprise-concept-top{min-height:21px;padding:3px 7px}
+  .enterprise-concept-top span:not(.concept-mark){display:none}
+  .concept-mark{width:17px;height:17px;border-radius:4px;font-size:.42rem}
+  .enterprise-concept-hero{min-height:0;height:calc(100% - 21px);justify-content:center;padding:9px 12px}
+  .enterprise-concept-hero small{font-size:.45rem}
+  .enterprise-concept-hero strong{margin:5px 0;font-size:clamp(.95rem,3.9vw,1.5rem)}
+  .enterprise-concept-hero>span,.enterprise-concept-grid{display:none}
+  .project-controls{flex:none;min-height:21px;margin-top:6px}
+  .project-count{font-size:.78rem}
+  .project-controls span{font-size:.67rem}
+}
+@media(max-width:700px) and (max-height:680px){
+  .projects{padding-top:72px;padding-bottom:7px}
+  .projects-intro{margin-bottom:6px}.projects-intro>p{font-size:.69rem}
+  .project-switcher{margin-bottom:6px}.project-switcher button{min-height:35px}
+  .project-art{flex-basis:clamp(92px,30%,140px)}
+  .project-panel-copy{padding:9px 12px}
+  .project-panel h3{font-size:1.55rem;margin-bottom:3px}
+  .project-summary,.project-panel-copy .project-summary{font-size:.74rem;line-height:1.35;margin-bottom:5px}
+  .project-result{display:none}
+  .project-actions a{min-height:36px;font-size:.7rem}
+  .project-footnote{font-size:.6rem;margin-top:4px}
+  .project-controls{margin-top:3px;min-height:17px}
+}
+@media(prefers-reduced-motion:reduce){.project-panel.project-arrive{animation:none}.project-panel{transition:none!important;transform:none!important}}

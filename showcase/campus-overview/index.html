@@ -3,131 +3,34 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b1930">
-  <meta name="description" content="校园圈小程序项目展示：校园动态、二手市场和活动信息，查看界面后进入可操作的前端演示。">
-  <title>校园圈小程序｜项目展示 · 秋凯科技</title>
+  <meta name="theme-color" content="#071a2e">
+  <meta name="description" content="校园圈小程序项目展示：校园动态、二手市场与活动信息。查看完整界面，体验使用示例数据的前端演示。">
+  <title>校园圈小程序｜秋凯科技作品</title>
   <link rel="icon" href="../../assets/logo.png">
-  <link rel="stylesheet" href="./styles.css?v=12">
-  <script src="./app.js?v=11" defer></script>
+  <link rel="stylesheet" href="../shared/story.css?v=13">
+  <script src="../shared/story.js?v=13" defer></script>
 </head>
 <body>
-  <a class="skip" href="#content">跳转到内容</a>
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="brand" href="../../index.html#projects" aria-label="秋凯科技，返回作品展示">
-        <span class="brand-symbol"><img src="../../assets/logo.png" alt="" width="1536" height="1024"></span>
-        <span class="brand-text"><strong>秋凯科技</strong><small>作品档案 / 01</small></span>
-      </a>
-      <nav aria-label="页面导航">
-        <a class="back-link" href="../../index.html#projects">返回作品</a>
-        <a class="header-cta" href="../campus/index.html" target="_blank" rel="noopener noreferrer">打开前端演示 <span aria-hidden="true">↗</span></a>
-      </nav>
-    </div>
-  </header>
-
-  <main id="content">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="wrap hero-grid">
-        <div class="hero-copy">
-          <p class="eyebrow"><span class="eyebrow-line"></span> MINI PROGRAM / CAMPUS CIRCLE</p>
-          <h1 id="hero-title">把校园生活，<br><em>放进一个入口。</em></h1>
-          <p class="hero-lead">校园圈把动态交流、闲置物品和活动信息串在一起。先看界面与功能，再点开前端，亲自走一遍真实的交互流程。</p>
-          <div class="hero-tags" aria-label="核心场景"><span>校园动态</span><span>二手交易</span><span>活动信息</span></div>
-          <div class="hero-actions">
-            <a class="button primary" href="../campus/index.html" target="_blank" rel="noopener noreferrer">进入可操作前端 <span aria-hidden="true">↗</span></a>
-            <a class="button secondary" href="#screens">浏览界面 <span aria-hidden="true">↓</span></a>
-          </div>
-          <p class="hero-note">演示版依据已完成的小程序前端展示，使用示例数据。</p>
-        </div>
-        <div class="hero-art" aria-label="校园圈小程序首页界面预览">
-          <div class="art-grid" aria-hidden="true"></div>
-          <div class="art-label art-label-top"><span>01 / 04</span><strong>首页</strong></div>
-          <div class="hero-phone">
-            <div class="phone-notch" aria-hidden="true"></div>
-            <img src="./assets/home.png" alt="校园圈小程序首页，展示校园动态与服务入口" width="390" height="844" fetchpriority="high">
-          </div>
-          <div class="art-label art-label-bottom"><span class="live-dot" aria-hidden="true"></span> 项目界面预览</div>
-        </div>
-      </div>
+  <a class="skip" href="#story">跳转到项目介绍</a>
+  <header class="story-header"><div class="header-inner"><a class="brand" href="../../index.html#projects"><span class="brand-mark"><img src="../../assets/logo.png" alt=""></span><span>秋凯科技<small>PROJECT 01 / CAMPUS</small></span></a><a class="header-return" href="../../index.html#projects">返回作品集</a></div></header>
+  <main class="story" id="story" aria-label="校园圈小程序分屏介绍">
+    <section class="panel dark" id="overview" data-title="项目概览" aria-labelledby="overview-title">
+      <div class="panel-inner"><div class="copy"><p class="kicker">CAMPUS CIRCLE / 01</p><h1 id="overview-title">校园生活，<br><em>一个入口。</em></h1><p class="lead">校园圈把动态、闲置交易和活动信息放在一起，让同学更容易找到需要的内容。</p><div class="actions"><a class="button primary" href="../campus/index.html" target="_blank" rel="noopener noreferrer">进入演示</a></div><p class="small-note">此演示使用示例数据；点击图片可放大。</p></div><button class="visual zoom" type="button" data-zoom="./assets/home.png" aria-label="放大查看校园圈首页"><span class="phone-frame"><img src="./assets/home.png" alt="校园圈首页，展示动态、服务入口与推荐内容" width="390" height="844" fetchpriority="high"></span></button></div>
     </section>
-
-    <div class="signal-strip" aria-label="项目特点">
-      <div class="wrap signal-grid">
-        <div><strong>一个入口</strong><span>整合校园生活信息</span></div>
-        <div><strong>三个场景</strong><span>动态、闲置、活动</span></div>
-        <div><strong>四组界面</strong><span>点击或左右滑动查看</span></div>
-      </div>
-    </div>
-
-    <section id="screens" class="screens" aria-labelledby="screens-title">
-      <div class="wrap">
-        <div class="section-head">
-          <div><p class="section-kicker">SCREENS / INTERACTION</p><h2 id="screens-title">从浏览到参与，<br><em>每一步都看得见。</em></h2></div>
-          <p>选择场景，或者在界面卡片上左右滑动。点击手机画面可放大查看，进入前端演示后可以自己操作。</p>
-        </div>
-        <div class="scene-tabs" role="group" aria-label="选择展示场景">
-          <button type="button" data-scene="0" aria-pressed="true"><span>01</span> 首页</button>
-          <button type="button" data-scene="1" aria-pressed="false"><span>02</span> 校园墙</button>
-          <button type="button" data-scene="2" aria-pressed="false"><span>03</span> 二手市场</button>
-          <button type="button" data-scene="3" aria-pressed="false"><span>04</span> 活动信息</button>
-        </div>
-        <div class="scene-track" tabindex="0" aria-label="校园圈界面展示，可左右滑动或使用方向键切换">
-          <article class="scene-card" id="scene-home">
-            <div class="scene-copy"><p class="scene-number">01 / HOME</p><h3>一个首页，<br>找到校园里的新鲜事。</h3><p>把常用入口、热门内容和搜索放在同一屏，让首次进入的同学也能快速找到想看的内容。</p><ul><li>分类进入校园墙、二手市场与活动</li><li>查看热门动态和校园周边信息</li><li>从搜索入口继续查找内容</li></ul><a href="../campus/index.html" target="_blank" rel="noopener noreferrer">打开前端体验 <span aria-hidden="true">↗</span></a></div>
-            <button class="screen-button" type="button" data-preview="home" aria-label="放大查看校园圈首页"><span class="screen-button-label">点击放大画面 <span aria-hidden="true">↗</span></span><span class="screen-phone"><img src="./assets/home.png" alt="校园圈小程序首页预览" width="390" height="844"></span></button>
-          </article>
-          <article class="scene-card" id="scene-wall">
-            <div class="scene-copy"><p class="scene-number">02 / COMMUNITY</p><h3>校园墙，<br>让同学的声音被看见。</h3><p>动态按主题组织，帖子、配图和互动信息清楚呈现，适合浏览校园生活，也方便发现感兴趣的话题。</p><ul><li>浏览最新内容和不同话题</li><li>查看图文动态与互动信息</li><li>进入发布流程表达想法</li></ul><a href="../campus/index.html" target="_blank" rel="noopener noreferrer">打开前端体验 <span aria-hidden="true">↗</span></a></div>
-            <button class="screen-button" type="button" data-preview="wall" aria-label="放大查看校园墙界面"><span class="screen-button-label">点击放大画面 <span aria-hidden="true">↗</span></span><span class="screen-phone"><img src="./assets/wall.png" alt="校园墙列表界面预览" width="390" height="844" loading="lazy"></span></button>
-          </article>
-          <article class="scene-card" id="scene-market">
-            <div class="scene-copy"><p class="scene-number">03 / MARKET</p><h3>二手市场，<br>让闲置找到下一位主人。</h3><p>按类别浏览商品，结合搜索与筛选，让校园内常见的闲置交易更容易开始。</p><ul><li>查看数码、书籍等商品类别</li><li>浏览价格、图片与商品信息</li><li>体验闲置发布入口</li></ul><a href="../campus/index.html" target="_blank" rel="noopener noreferrer">打开前端体验 <span aria-hidden="true">↗</span></a></div>
-            <button class="screen-button" type="button" data-preview="market" aria-label="放大查看二手市场界面"><span class="screen-button-label">点击放大画面 <span aria-hidden="true">↗</span></span><span class="screen-phone"><img src="./assets/market.png" alt="校园圈二手市场商品列表预览" width="390" height="844" loading="lazy"></span></button>
-          </article>
-          <article class="scene-card" id="scene-activities">
-            <div class="scene-copy"><p class="scene-number">04 / ACTIVITIES</p><h3>活动信息，<br>从发现走向参与。</h3><p>把校园活动集中展示，查看状态、时间和地点，再进入详情了解参与方式。</p><ul><li>按状态浏览校园活动</li><li>查看活动详情和参与信息</li><li>体验报名等交互流程</li></ul><a href="../campus/index.html" target="_blank" rel="noopener noreferrer">打开前端体验 <span aria-hidden="true">↗</span></a></div>
-            <button class="screen-button" type="button" data-preview="activities" aria-label="放大查看活动信息界面"><span class="screen-button-label">点击放大画面 <span aria-hidden="true">↗</span></span><span class="screen-phone"><img src="./assets/activities.png" alt="校园圈活动信息列表预览" width="390" height="844" loading="lazy"></span></button>
-          </article>
-        </div>
-        <div class="scene-controls"><span class="scene-count" aria-live="polite">01 / 04</span><span class="swipe-hint">左右滑动切换界面</span><div><button type="button" class="scene-prev" aria-label="上一个场景">←</button><button type="button" class="scene-next" aria-label="下一个场景">→</button></div></div>
-      </div>
+    <section class="panel" id="home" data-title="首页入口" aria-labelledby="home-title">
+      <div class="panel-inner"><div class="copy"><p class="kicker">01 / HOME</p><h2 id="home-title">常用功能，<br><em>一眼找到。</em></h2><p class="lead">首页聚合搜索、热门内容与服务入口，减少在不同页面间找信息的时间。</p></div><button class="visual zoom" type="button" data-zoom="./assets/home.png" aria-label="放大查看校园圈首页"><span class="phone-frame"><img src="./assets/home.png" alt="校园圈首页的搜索、热门内容与服务入口" width="390" height="844"></span></button></div>
     </section>
-
-    <section class="purpose" aria-labelledby="purpose-title">
-      <div class="wrap purpose-grid">
-        <div><p class="section-kicker">PROJECT APPROACH</p><h2 id="purpose-title">做给真实场景，<br>也做给真实用户。</h2><p>校园生活的信息往往分散。这个项目把常见需求收进清晰的入口，让浏览、发现和参与形成连贯体验。</p></div>
-        <div class="purpose-list">
-          <article><span>01</span><div><h3>先让信息好找</h3><p>首页聚合入口，内容按场景分类，减少查找成本。</p></div></article>
-          <article><span>02</span><div><h3>再让参与顺手</h3><p>从内容列表进入详情和发布，交互路径明确。</p></div></article>
-          <article><span>03</span><div><h3>最终能展示与迭代</h3><p>小程序前端可直接操作，便于体验、讨论和继续完善。</p></div></article>
-        </div>
-      </div>
+    <section class="panel dark" id="wall" data-title="校园墙" aria-labelledby="wall-title">
+      <div class="panel-inner"><div class="copy"><p class="kicker">02 / COMMUNITY</p><h2 id="wall-title">校园墙，<br><em>分享身边事。</em></h2><p class="lead">按话题浏览图文动态，让校园消息和同学的表达更容易被发现。</p></div><button class="visual zoom" type="button" data-zoom="./assets/wall.png" aria-label="放大查看校园墙界面"><span class="phone-frame"><img src="./assets/wall.png" alt="校园墙图文动态列表" width="390" height="844" loading="lazy"></span></button></div>
     </section>
-
-    <section class="project-value" aria-labelledby="value-title">
-      <div class="wrap">
-        <div class="value-heading"><div><p class="section-kicker">WHY THIS PROJECT</p><h2 id="value-title">一个校园入口，<br><em>连接三种日常需求。</em></h2></div><p>项目从学生真实会遇到的“找信息、处理闲置、发现活动”出发。页面设计的重点，是让这些需求有清楚的入口与可继续操作的路径。</p></div>
-        <div class="value-grid">
-          <article><span>01 / 信息更容易找到</span><h3>少一点分散查找</h3><p>校园动态按话题组织，首页连接常用场景。学生可以从同一个入口开始浏览和搜索，而不必先猜信息在哪个页面。</p></article>
-          <article><span>02 / 闲置更容易被看见</span><h3>为物品再利用提供渠道</h3><p>二手市场呈现分类、图片、价格和详情，让闲置物品有机会被同校有需要的人发现。实际交易仍由使用者自行判断与完成。</p></article>
-          <article><span>03 / 活动更容易参与</span><h3>把发现和报名接起来</h3><p>活动列表说明时间、地点与状态，再进入详情了解参与方式。信息顺序清楚，减少从看到活动到决定是否参加之间的疑惑。</p></article>
-        </div>
-        <div class="value-capability"><strong>从这个作品能看到的开发能力</strong><span>多场景信息架构</span><span>搜索与筛选交互</span><span>移动端页面适配</span><span>可操作前端演示</span></div>
-        <p class="value-note">以上为项目设计目标与可能产生的便利。当前公开版使用示例数据，不代表已经取得真实运营成效。</p>
-      </div>
+    <section class="panel" id="market" data-title="二手市场" aria-labelledby="market-title">
+      <div class="panel-inner"><div class="copy"><p class="kicker">03 / MARKET</p><h2 id="market-title">校园闲置，<br><em>更容易流转。</em></h2><p class="lead">商品按类别展示图片、价格和详情，帮助同学发现可再利用的物品。</p></div><button class="visual zoom" type="button" data-zoom="./assets/market.png" aria-label="放大查看二手市场界面"><span class="phone-frame"><img src="./assets/market.png" alt="校园二手市场商品列表" width="390" height="844" loading="lazy"></span></button></div>
     </section>
-
-    <section class="closing">
-      <div class="wrap closing-inner"><div><p class="section-kicker">TRY THE FRONT END</p><h2>看完展示，<br><em>亲手点开试试。</em></h2><p>进入可操作演示，浏览校园墙、二手市场和活动信息。</p></div><div class="closing-actions"><a class="button primary" href="../campus/index.html" target="_blank" rel="noopener noreferrer">进入校园圈前端 <span aria-hidden="true">↗</span></a><a class="closing-back" href="../../index.html#projects">返回所有作品</a></div></div>
+    <section class="panel dark" id="activities" data-title="校园活动" aria-labelledby="activities-title">
+      <div class="panel-inner"><div class="copy"><p class="kicker">04 / ACTIVITIES</p><h2 id="activities-title">校园活动，<br><em>从发现到参与。</em></h2><p class="lead">集中查看活动时间、地点和状态，再进入详情决定是否参与。</p><div class="actions"><a class="button primary" href="../campus/index.html" target="_blank" rel="noopener noreferrer">进入演示</a></div><p class="small-note">预期用途展示；实际效果以真实运营为准。</p></div><button class="visual zoom" type="button" data-zoom="./assets/activities.png" aria-label="放大查看活动界面"><span class="phone-frame"><img src="./assets/activities.png" alt="校园活动信息与参与入口" width="390" height="844" loading="lazy"></span></button></div>
     </section>
   </main>
-
-  <footer class="site-footer"><div class="wrap"><span>© 秋凯科技 · 校园圈项目展示</span><span>演示版使用示例数据，实际功能以项目版本为准。</span></div></footer>
-
-  <dialog id="image-dialog" class="image-dialog" aria-label="界面图片预览">
-    <button type="button" class="dialog-close" aria-label="关闭图片预览">×</button>
-    <img id="dialog-image" src="./assets/home.png" alt="校园圈小程序首页预览" width="390" height="844">
-    <p id="dialog-caption"></p>
-  </dialog>
+  <nav class="story-nav" aria-label="介绍页切换"><button type="button" data-prev aria-label="上一页">←</button><span class="nav-index" aria-live="polite">01 / 05</span><span class="nav-title">项目概览</span><span class="nav-spacer"></span><button type="button" data-next aria-label="下一页">→</button></nav>
+  <dialog class="image-modal" aria-label="界面放大查看"><button type="button" class="modal-close" aria-label="关闭图片">×</button><img src="./assets/home.png" alt=""><p></p></dialog>
 </body>
 </html>
