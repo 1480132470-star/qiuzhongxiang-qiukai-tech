@@ -4,7 +4,6 @@ const tabs = [...document.querySelectorAll('[data-slide]')];
 const previous = document.querySelector('.preview-arrow.prev');
 const next = document.querySelector('.preview-arrow.next');
 const count = document.querySelector('.preview-count');
-const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 let current = 0;
 let frame = 0;
 
@@ -19,7 +18,7 @@ function setSlide(index, shouldScroll = true) {
   next.disabled = current === slides.length - 1;
   if (shouldScroll) {
     const left = slides[current].getBoundingClientRect().left - track.getBoundingClientRect().left + track.scrollLeft;
-    track.scrollTo({ left, behavior: reduceMotion.matches ? 'instant' : 'smooth' });
+    track.scrollTo({ left, behavior: 'instant' });
   }
 }
 tabs.forEach((tab, i) => tab.addEventListener('click', () => setSlide(i)));

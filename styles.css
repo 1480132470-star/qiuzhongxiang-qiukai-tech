@@ -4,7 +4,7 @@
   --ease:cubic-bezier(.22,1,.36,1);--shadow:0 24px 65px rgba(13,39,67,.12)
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;overflow-x:clip}
+html{scroll-behavior:auto;overflow-x:clip}
 body{margin:0;overflow-x:clip;background:var(--paper);color:var(--ink);font:16px/1.75 "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
 body.menu-open{overflow:hidden}
 img{display:block;max-width:100%}
@@ -93,7 +93,7 @@ section{scroll-margin-top:88px}
 .portrait-wrap:before,.portrait-wrap:after{content:none}
 @keyframes badge-wiggle{0%,100%{transform:rotate(10deg) translateY(0) scale(1)}37%{transform:rotate(-17deg) translateY(-16px) scale(1.13)}52%{transform:rotate(7deg) translateY(3px) scale(.93)}68%{transform:rotate(-4deg) translateY(-5px) scale(1.04)}}
 .portrait-frame{position:relative;overflow:hidden;aspect-ratio:5/6;min-height:0;border:1px solid rgba(197,217,226,.24);border-radius:22px;background:#071630;box-shadow:0 30px 65px rgba(0,6,22,.32)}
-.portrait-frame img{width:100%;height:100%;max-width:none;object-fit:cover;object-position:100% center;transform:scale(1.2);transform-origin:top right}
+.portrait-frame img{width:100%;height:100%;max-width:none;object-fit:cover;object-position:89% center;transform:scale(1.2);transform-origin:top right}
 .portrait-frame:after{position:absolute;inset:0;content:"";background:linear-gradient(90deg,rgba(5,17,42,.9),transparent 36%),linear-gradient(0deg,#081b3b 0%,transparent 36%);pointer-events:none}
 .portrait-caption{position:absolute;z-index:1;right:25px;bottom:23px;left:25px;display:flex;align-items:end;justify-content:space-between;gap:12px}
 .portrait-caption strong{font-size:1.2rem}.portrait-caption small{max-width:165px;color:#c3dafa;font-size:.74rem;text-align:right}
@@ -287,6 +287,6 @@ section{scroll-margin-top:88px}
   .motion-ready .school-visual[data-reveal].shown,.motion-ready .qr-card[data-reveal].shown{transform:none}
 }
 @media(max-width:380px){.dev-grid{grid-template-columns:1fr}.dev-card{min-height:160px}.dev-card .glyph{margin-bottom:25px}.hero h1 .name{font-size:3.45rem}.hero-actions{gap:8px}.button{min-height:47px;padding:8px 17px;font-size:.81rem}.portrait-caption small{display:none}.school-list{grid-template-columns:1fr}}
-@media(max-width:800px){.portrait-frame img{transform:scale(1.65)}}
+@media(max-width:800px){.portrait-frame img{object-position:100% center;transform:scale(1.65)}}
 @media(hover:none),(pointer:coarse){.hero-orb{animation-duration:50s}.hero-tags span{animation:none}.story-card:hover,.dev-card:hover,.overview-item:hover,.path-step:hover{transform:none}.story-card:hover img{transform:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.motion-ready [data-reveal]{opacity:1!important;transform:none!important}.portrait-wrap{transform:none!important}}

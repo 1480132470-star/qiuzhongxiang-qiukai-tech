@@ -4,7 +4,6 @@ const tabs = [...document.querySelectorAll('[data-scene]')];
 const counter = document.querySelector('.scene-count');
 const previous = document.querySelector('.scene-prev');
 const next = document.querySelector('.scene-next');
-const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 let active = 0;
 let scrollFrame = 0;
 
@@ -16,7 +15,7 @@ function setActive(index, scroll = false) {
   next.disabled = active === cards.length - 1;
   if (!scroll) return;
   const left = cards[active].getBoundingClientRect().left - track.getBoundingClientRect().left + track.scrollLeft;
-  track.scrollTo({ left, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+  track.scrollTo({ left, behavior: 'instant' });
 }
 
 tabs.forEach((tab, index) => tab.addEventListener('click', () => setActive(index, true)));

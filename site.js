@@ -70,6 +70,8 @@ if (projectCarousel) {
   const count = document.querySelector('.project-count');
   const previous = document.querySelector('.project-prev');
   const next = document.querySelector('.project-next');
+  const quickShowcase = document.querySelector('.quick-showcase');
+  const quickLive = document.querySelector('.quick-live');
   let active = 0;
   let frame = 0;
 
@@ -79,10 +81,15 @@ if (projectCarousel) {
     count.textContent = `${active + 1} / ${panels.length}`;
     previous.disabled = active === 0;
     next.disabled = active === panels.length - 1;
+    const panel = panels[active];
+    const projectName = panel.querySelector('h3').textContent;
+    quickShowcase.href = panel.dataset.showcaseUrl;
+    quickShowcase.textContent = `打开${projectName}展示页 ↗`;
+    quickLive.href = panel.dataset.liveUrl;
+    quickLive.textContent = `${panel.dataset.liveLabel} ↗`;
     if (shouldScroll) {
-      const panel = panels[active];
       const left = panel.getBoundingClientRect().left - projectCarousel.getBoundingClientRect().left + projectCarousel.scrollLeft;
-      projectCarousel.scrollTo({ left, behavior: reduceMotion.matches ? 'instant' : 'smooth' });
+      projectCarousel.scrollTo({ left, behavior: 'instant' });
     }
   }
 
@@ -126,7 +133,7 @@ if (projectCarousel) {
     projectCarousel.scrollLeft = drag.left - (event.clientX - drag.x);
   });
   const endDrag = () => {
-    if (drag?.moved) suppressOpenUntil = performance.now() + 350;
+    if (drag?.moved) suppressOpenUntil = performance.now() + 120;
     drag = null;
     projectCarousel.classList.remove('dragging');
   };
