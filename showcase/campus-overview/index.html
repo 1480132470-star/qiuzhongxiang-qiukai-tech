@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1930">
+  <meta name="description" content="校园圈小程序项目展示：校园动态、二手市场和活动信息，查看界面后进入可操作的前端演示。">
+  <title>校园圈小程序｜项目展示 · 秋凯科技</title>
+  <link rel="icon" href="../../assets/logo.png">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#content">跳转到内容</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../../index.html#projects" aria-label="秋凯科技，返回作品展示">
+        <span class="brand-symbol"><img src="../../assets/logo.png" alt="" width="1536" height="1024"></span>
+        <span class="brand-text"><strong>秋凯科技</strong><small>作品档案 / 01</small></span>
+      </a>
+      <nav aria-label="页面导航">
+        <a class="back-link" href="../../index.html#projects">返回作品</a>
+        <a class="header-cta" href="../campus/index.html" target="_blank" rel="noopener noreferrer">打开前端演示 <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span> MINI PROGRAM / CAMPUS CIRCLE</p>
+          <h1 id="hero-title">把校园生活，<br><em>放进一个入口。</em></h1>
+          <p class="hero-lead">校园圈把动态交流、闲置物品和活动信息串在一起。先看界面与功能，再点开前端，亲自走一遍真实的交互流程。</p>
+          <div class="hero-tags" aria-label="核心场景"><span>校园动态</span><span>二手交易</span><span>活动信息</span></div>
+          <div class="hero-actions">
+            <a class="button primary" href="../campus/index.html" target="_blank" rel="noopener noreferrer">进入可操作前端 <span aria-hidden="true">↗</span></a>
+            <a class="button secondary" href="#screens">浏览界面 <span aria-hidden="true">↓</span></a>
+          </div>
+          <p class="hero-note">演示版依据已完成的小程序前端展示，使用示例数据。</p>
+        </div>
+        <div class="hero-art" aria-label="校园圈小程序首页界面预览">
+          <div class="art-grid" aria-hidden="true"></div>
+          <div class="art-label art-label-top"><span>01 / 04</span><strong>首页</strong></div>
+          <div class="hero-phone">
+            <div class="phone-notch" aria-hidden="true"></div>
+            <img src="./assets/home.png" alt="校园圈小程序首页，展示校园动态与服务入口" width="390" height="844" fetchpriority="high">
+          </div>
+          <div class="art-label art-label-bottom"><span class="live-dot" aria-hidden="true"></span> 项目界面预览</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="signal-strip" aria-label="项目特点">
+      <div class="wrap signal-grid">
+        <div><strong>一个入口</strong><span>整合校园生活信息</span></div>
+        <div><strong>三个场景</strong><span>动态、闲置、活动</span></div>
+        <div><strong>四组界面</strong><span>点击或左右滑动查看</span></div>
+      </div>
+    </div>
+
+    <section id="screens" class="screens" aria-labelledby="screens-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div><p class="section-kicker">SCREENS / INTERACTION</p><h2 id="screens-title">从浏览到参与，<br><em>每一步都看得见。</em></h2></div>
+          <p>选择场景，或者在界面卡片上左右滑动。点击手机画面可放大查看，进入前端演示后可以自己操作。</p>
+        </div>
+        <div class="scene-tabs" role="group" aria-label="选择展示场景">
+          <button type="button" data-scene="0" aria-pressed="true"><span>01</span> 首页</button>
+          <button type="button" data-scene="1" aria-pressed="false"><span>02</span> 校园墙</button>
+          <button type="button" data-scene="2" aria-pressed="false"><span>03</span> 二手市场</button>
+          <button type="button" data-scene="3" aria-pressed="false"><span>04</span> 活动信息</button>
+        </div>
+        <div class="scene-track" tabindex="0" aria-label="校园圈界面展示，可左右滑动或使用方向键切换">
+          <article class="scene-card" id="scene-home">
+            <div class="scene-copy"><p class="scene-number">01 / HOME</p><h3>一个首页，<br>找到校园里的新鲜事。</h3><p>把常用入口、热门内容和搜索放在同一屏，让首次进入的同学也能快速找到想看的内容。</p><ul><li>分类进入校园墙、二手市场与活动</li><li>查看热门动态和校园周边信息</li><li>从搜索入口继续查找内容</li></ul><a href="../campus/index.html" target="_blank" rel="noopener noreferrer">打开前端体验 <span aria-hidden="true">↗</span></a></div>
+            <button class="screen-button" type="button" data-preview="home" aria-label="放大查看校园圈首页"><span class="screen-button-label">点击放大画面 <span aria-hidden="true">↗</span></span><span class="screen-phone"><img src="./assets/home.png" alt="校园圈小程序首页预览" width="390" height="844"></span></button>
+          </article>
+          <article class="scene-card" id="scene-wall">
+            <div class="scene-copy"><p class="scene-number">02 / COMMUNITY</p><h3>校园墙，<br>让同学的声音被看见。</h3><p>动态按主题组织，帖子、配图和互动信息清楚呈现，适合浏览校园生活，也方便发现感兴趣的话题。</p><ul><li>浏览最新内容和不同话题</li><li>查看图文动态与互动信息</li><li>进入发布流程表达想法</li></ul><a href="../campus/index.html" target="_blank" rel="noopener noreferrer">打开前端体验 <span aria-hidden="true">↗</span></a></div>
+            <button class="screen-button" type="button" data-preview="wall" aria-label="放大查看校园墙界面"><span class="screen-button-label">点击放大画面 <span aria-hidden="true">↗</span></span><span class="screen-phone"><img src="./assets/wall.png" alt="校园墙列表界面预览" width="390" height="844" loading="lazy"></span></button>
+          </article>
+          <article class="scene-card" id="scene-market">
+            <div class="scene-copy"><p class="scene-number">03 / MARKET</p><h3>二手市场，<br>让闲置找到下一位主人。</h3><p>按类别浏览商品，结合搜索与筛选，让校园内常见的闲置交易更容易开始。</p><ul><li>查看数码、书籍等商品类别</li><li>浏览价格、图片与商品信息</li><li>体验闲置发布入口</li></ul><a href="../campus/index.html" target="_blank" rel="noopener noreferrer">打开前端体验 <span aria-hidden="true">↗</span></a></div>
+            <button class="screen-button" type="button" data-preview="market" aria-label="放大查看二手市场界面"><span class="screen-button-label">点击放大画面 <span aria-hidden="true">↗</span></span><span class="screen-phone"><img src="./assets/market.png" alt="校园圈二手市场商品列表预览" width="390" height="844" loading="lazy"></span></button>
+          </article>
+          <article class="scene-card" id="scene-activities">
+            <div class="scene-copy"><p class="scene-number">04 / ACTIVITIES</p><h3>活动信息，<br>从发现走向参与。</h3><p>把校园活动集中展示，查看状态、时间和地点，再进入详情了解参与方式。</p><ul><li>按状态浏览校园活动</li><li>查看活动详情和参与信息</li><li>体验报名等交互流程</li></ul><a href="../campus/index.html" target="_blank" rel="noopener noreferrer">打开前端体验 <span aria-hidden="true">↗</span></a></div>
+            <button class="screen-button" type="button" data-preview="activities" aria-label="放大查看活动信息界面"><span class="screen-button-label">点击放大画面 <span aria-hidden="true">↗</span></span><span class="screen-phone"><img src="./assets/activities.png" alt="校园圈活动信息列表预览" width="390" height="844" loading="lazy"></span></button>
+          </article>
+        </div>
+        <div class="scene-controls"><span class="scene-count" aria-live="polite">01 / 04</span><span class="swipe-hint">左右滑动切换界面</span><div><button type="button" class="scene-prev" aria-label="上一个场景">←</button><button type="button" class="scene-next" aria-label="下一个场景">→</button></div></div>
+      </div>
+    </section>
+
+    <section class="purpose" aria-labelledby="purpose-title">
+      <div class="wrap purpose-grid">
+        <div><p class="section-kicker">PROJECT APPROACH</p><h2 id="purpose-title">做给真实场景，<br>也做给真实用户。</h2><p>校园生活的信息往往分散。这个项目把常见需求收进清晰的入口，让浏览、发现和参与形成连贯体验。</p></div>
+        <div class="purpose-list">
+          <article><span>01</span><div><h3>先让信息好找</h3><p>首页聚合入口，内容按场景分类，减少查找成本。</p></div></article>
+          <article><span>02</span><div><h3>再让参与顺手</h3><p>从内容列表进入详情和发布，交互路径明确。</p></div></article>
+          <article><span>03</span><div><h3>最终能展示与迭代</h3><p>小程序前端可直接操作，便于体验、讨论和继续完善。</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing">
+      <div class="wrap closing-inner"><div><p class="section-kicker">TRY THE FRONT END</p><h2>看完展示，<br><em>亲手点开试试。</em></h2><p>进入可操作演示，浏览校园墙、二手市场和活动信息。</p></div><div class="closing-actions"><a class="button primary" href="../campus/index.html" target="_blank" rel="noopener noreferrer">进入校园圈前端 <span aria-hidden="true">↗</span></a><a class="closing-back" href="../../index.html#projects">返回所有作品</a></div></div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="wrap"><span>© 秋凯科技 · 校园圈项目展示</span><span>演示版使用示例数据，实际功能以项目版本为准。</span></div></footer>
+
+  <dialog id="image-dialog" class="image-dialog" aria-label="界面图片预览">
+    <button type="button" class="dialog-close" aria-label="关闭图片预览">×</button>
+    <img id="dialog-image" src="./assets/home.png" alt="校园圈小程序首页预览" width="390" height="844">
+    <p id="dialog-caption"></p>
+  </dialog>
+</body>
+</html>

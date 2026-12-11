@@ -11,7 +11,7 @@
   <title>邱忠祥 × 秋凯科技｜AI 教育与项目开发</title>
   <link rel="icon" href="assets/logo.png">
   <link rel="stylesheet" href="styles.css?v=9">
-  <link rel="stylesheet" href="project-gallery.css?v=1">
+  <link rel="stylesheet" href="project-gallery.css?v=2">
 </head>
 <body>
   <div class="progress" aria-hidden="true"></div>
@@ -23,7 +23,7 @@
       </a>
       <button class="menu-toggle" type="button" aria-label="打开导航" aria-controls="site-nav" aria-expanded="false">☰</button>
       <nav id="site-nav" class="nav" aria-label="主导航">
-        <a href="#about">关于</a><a href="#school">院校合作</a><a href="#teaching">实战教学</a><a href="#projects">作品展示</a><a href="#stories">现场记录</a><a href="#alumni">学员案例</a><a class="nav-button" href="#contact">联系合作</a>
+        <a href="#projects">作品展示</a><a href="#about">关于</a><a href="#school">院校合作</a><a href="#teaching">实战教学</a><a href="#stories">现场记录</a><a href="#alumni">学员案例</a><a class="nav-button" href="#contact">联系合作</a>
       </nav>
     </div>
   </header>
@@ -43,6 +43,31 @@
       </div>
     </section>
     <div class="brand-ribbon" aria-hidden="true"><div class="ribbon-track"><span>AI 教学应用</span><span>科研表达与可视化</span><span>网站与小程序开发</span><span>实战项目交付</span><span>AI 教学应用</span><span>科研表达与可视化</span><span>网站与小程序开发</span><span>实战项目交付</span></div></div>
+    <section id="projects" class="projects" aria-labelledby="projects-title">
+      <div class="container">
+        <div class="projects-intro" data-reveal>
+          <div><p class="kicker">Selected work</p><h2 id="projects-title" class="section-title">看得见的项目，<br><em>说得清的用途。</em></h2></div>
+          <p>左右滑动切换作品，点开卡片先看展示页，再进入可操作的小程序或线上网站。</p>
+        </div>
+        <div class="project-switcher" role="group" aria-label="选择展示项目">
+          <button type="button" data-project-tab="0" aria-pressed="true"><strong>校园圈</strong><span>校园社群小程序</span></button>
+          <button type="button" data-project-tab="1" aria-pressed="false"><strong>Dustech</strong><span>工业环保官网</span></button>
+        </div>
+        <div class="project-carousel" tabindex="0" aria-label="作品展示，可左右滑动或使用方向键切换">
+          <article class="project-panel" id="project-campus" role="button" tabindex="0" aria-haspopup="dialog" aria-label="弹出校园圈项目展示" data-project-open="campus">
+            <div class="project-panel-copy"><p class="project-eyebrow">校园场景 · 小程序</p><h3>校园圈</h3><p class="project-summary">把校园动态、二手交易和活动信息放到一个易用的入口。</p><div class="project-use"><strong>这个项目能做什么</strong><ul><li>按话题查看、发布校园动态，方便同学交流</li><li>浏览闲置物品与校园周边内容</li><li>查找活动信息，体验报名等交互流程</li></ul></div><div class="project-actions"><span class="project-primary">点开卡片查看展示页 ↗</span></div><p class="project-footnote">展示版来自已完成的小程序前端，页面使用示例数据。</p></div>
+            <div class="project-art project-art-campus"><span class="art-caption">小程序界面预览</span><div class="project-phone-preview"><img src="assets/campus-preview.jpg" alt="校园圈小程序首页预览，包含校园动态、二手市场与活动入口" width="390" height="844" decoding="async"></div><div class="campus-art-tags" aria-hidden="true"><span>校园墙</span><span>二手市场</span><span>活动信息</span></div></div>
+          </article>
+          <article class="project-panel" id="project-dustech" role="button" tabindex="0" aria-haspopup="dialog" aria-label="弹出 Dustech 网站项目展示" data-project-open="dustech">
+            <div class="project-panel-copy"><p class="project-eyebrow">企业场景 · 已上线官网</p><h3>Dustech</h3><p class="project-summary">让访客在一个网站里了解工业环保设备、适用场景和联系渠道。</p><div class="project-use"><strong>这个网站能做什么</strong><ul><li>按类别展示工业除尘器、集尘系统等产品</li><li>介绍木工、锂电池等行业解决方案与案例</li><li>提供联系入口，便于潜在客户继续咨询</li></ul></div><div class="project-actions"><span class="project-primary">点开卡片查看展示页 ↗</span></div><p class="project-footnote">官网内容与可用功能以目标网站当前页面为准。</p></div>
+            <div class="project-art project-art-dustech"><span class="art-caption">企业官网视觉预览</span><div class="dustech-window"><div class="dustech-window-bar"><i></i><i></i><i></i><span>dustech.cn</span></div><div class="dustech-window-body"><img class="dustech-window-logo" src="assets/dustech-logo.png" alt="Dustech 德泰技术标志" width="230" height="80"><strong>工业环保<br>解决方案</strong><img class="dustech-window-product" src="assets/dustech-product.png" alt="Dustech 工业环保设备产品" width="706" height="953"></div></div></div>
+          </article>
+        </div>
+        <div class="project-controls"><div class="project-count" aria-live="polite">1 / 2</div><div><button class="project-prev" type="button" aria-label="上一个作品">上一个</button><button class="project-next" type="button" aria-label="下一个作品">下一个</button></div></div>
+        <p class="project-hint">手机可左右滑动，电脑可使用按钮、方向键或鼠标拖动切换。点开任一作品查看完整展示。</p>
+        <aside class="related-entry" aria-label="相关平台入口"><div><span>相关链接</span><strong>项目管理平台</strong><small class="related-domain">q18024253685.webportal.top</small><p>为已获授权的人员保留原平台入口。公开页面不展示登录页或后台界面，访问需要相应账号。</p></div><button class="related-trigger" type="button" data-project-open="portal" aria-haspopup="dialog">查看入口说明 ↗</button></aside>
+      </div>
+    </section>
     <section id="about" class="overview">
       <div class="container overview-grid">
         <div class="overview-copy" data-reveal><p class="kicker">About Qiu Kai</p><h2>让技术<br><em>真正落地。</em></h2><p>秋凯科技把开发与教学放在一起：面向院校提供 AI 应用和内容表达支持，面向学生开展项目实战，也参与可交付的软件开发。邱忠祥希望每一次合作都有清晰的目标与看得见的成果。</p></div>
@@ -91,35 +116,6 @@
         </div>
       </div>
     </section>
-    <section id="projects" class="projects" aria-labelledby="projects-title">
-      <div class="container">
-        <div class="projects-intro" data-reveal>
-          <div><p class="kicker">Selected work</p><h2 id="projects-title" class="section-title">看得见的项目，<br><em>说得清的用途。</em></h2></div>
-          <p>左右切换作品，了解每个项目解决什么问题。小程序有可操作的演示，已上线的网站可以直接打开。</p>
-        </div>
-        <div class="project-switcher" role="group" aria-label="选择展示项目">
-          <button type="button" data-project-tab="0" aria-pressed="true"><strong>校园圈</strong><span>校园社群小程序</span></button>
-          <button type="button" data-project-tab="1" aria-pressed="false"><strong>Dustech</strong><span>工业环保官网</span></button>
-          <button type="button" data-project-tab="2" aria-pressed="false"><strong>管理平台</strong><span>相关后台入口</span></button>
-        </div>
-        <div class="project-carousel" tabindex="0" aria-label="作品展示，可左右滑动或使用方向键切换">
-          <article class="project-panel" id="project-campus">
-            <div class="project-panel-copy"><p class="project-eyebrow">校园场景 · 小程序</p><h3>校园圈</h3><p class="project-summary">把校园动态、二手交易和活动信息放到一个易用的入口。</p><div class="project-use"><strong>这个项目能做什么</strong><ul><li>按话题查看、发布校园动态，方便同学交流</li><li>浏览闲置物品与校园周边内容</li><li>查找活动信息，体验报名等交互流程</li></ul></div><div class="project-actions"><a class="project-primary" href="showcase/campus/index.html" target="_blank" rel="noopener noreferrer">打开可操作演示</a></div><p class="project-footnote">展示版来自已完成的小程序前端，页面使用示例数据。</p></div>
-            <div class="project-art project-art-campus"><span class="art-caption">小程序界面预览</span><div class="project-phone-preview"><img src="assets/campus-preview.jpg" alt="校园圈小程序首页预览，包含校园动态、二手市场与活动入口" width="390" height="844" decoding="async"></div><div class="campus-art-tags" aria-hidden="true"><span>校园墙</span><span>二手市场</span><span>活动信息</span></div></div>
-          </article>
-          <article class="project-panel" id="project-dustech">
-            <div class="project-panel-copy"><p class="project-eyebrow">企业场景 · 已上线官网</p><h3>Dustech</h3><p class="project-summary">让访客在一个网站里了解工业环保设备、适用场景和联系渠道。</p><div class="project-use"><strong>这个网站能做什么</strong><ul><li>按类别展示工业除尘器、集尘系统等产品</li><li>介绍木工、锂电池等行业解决方案与案例</li><li>提供联系入口，便于潜在客户继续咨询</li></ul></div><div class="project-actions"><a class="project-primary" href="https://dustech.cn/" target="_blank" rel="noopener noreferrer">打开线上网站</a></div><p class="project-footnote">官网内容与可用功能以目标网站当前页面为准。</p></div>
-            <div class="project-art project-art-dustech"><span class="art-caption">企业官网视觉预览</span><div class="dustech-window"><div class="dustech-window-bar"><i></i><i></i><i></i><span>dustech.cn</span></div><div class="dustech-window-body"><img class="dustech-window-logo" src="assets/dustech-logo.png" alt="Dustech 德泰技术标志" width="230" height="80"><strong>工业环保<br>解决方案</strong><img class="dustech-window-product" src="assets/dustech-product.png" alt="Dustech 工业环保设备产品" width="706" height="953"></div></div></div>
-          </article>
-          <article class="project-panel" id="project-portal">
-            <div class="project-panel-copy"><p class="project-eyebrow">相关平台 · 只读展示</p><h3>网站管理平台</h3><p class="project-summary">用于进入网站、小程序等产品的管理入口；客户可先看界面演示，再决定是否访问原平台。</p><div class="project-use"><strong>平台入口提供什么</strong><ul><li>登录后可看到企业网站、小程序等产品入口</li><li>产品中心还列有 AI 创作、域名管理等工具</li><li>真实后台操作需要账号授权</li></ul></div><div class="project-actions"><a class="project-primary" href="showcase/portal/index.html" target="_blank" rel="noopener noreferrer">查看只读界面演示</a><a class="project-secondary" href="https://q18024253685.webportal.top/portal.jsp" target="_blank" rel="noopener noreferrer">访问原平台</a></div><p class="project-footnote">这是相关第三方平台的功能预览，不代表这些平台功能由秋凯科技开发。公开页面不保存登录凭据。</p></div>
-            <div class="project-art project-art-portal"><span class="art-caption">平台登录入口预览</span><div class="portal-window"><img src="assets/portal-login.jpg" alt="WebPortal 网站管理平台真实登录界面" width="1100" height="705" decoding="async"></div><div class="portal-art-note">已登录的用户可进入原后台；新访客需要授权。</div></div>
-          </article>
-        </div>
-        <div class="project-controls"><div class="project-count" aria-live="polite">1 / 3</div><div><button class="project-prev" type="button" aria-label="上一个作品">上一个</button><button class="project-next" type="button" aria-label="下一个作品">下一个</button></div></div>
-        <p class="project-hint">手机可左右滑动，电脑可使用按钮或方向键切换。</p>
-      </div>
-    </section>
     <section class="path">
       <div class="container path-grid">
         <div class="path-copy" data-reveal><p class="kicker">Practical learning</p><h2 class="section-title">四天集中实战，<br><em>一步步做出来。</em></h2><p>以项目为线索，把规划、开发、测试与交付连起来。课程方向可根据基础与目标选择。</p><a class="text-link" href="#contact">咨询学习方向</a></div>
@@ -166,6 +162,9 @@
     </section>
   </main>
   <footer class="footer"><div class="container footer-inner"><span><strong>秋凯科技</strong> · 秋凯科技有限公司</span><span>邱忠祥 × AI 教育与项目开发</span><a href="#top">返回顶部</a></div></footer>
-  <script src="site.js?v=9" defer></script>
+  <dialog class="project-dialog" id="project-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-shell"><button class="dialog-close" type="button" aria-label="关闭项目展示">×</button><div class="dialog-visual"><img id="dialog-image" src="assets/campus-preview.jpg" alt="" width="390" height="844"><div class="dialog-placeholder" id="dialog-placeholder" hidden><span>相关平台</span><strong>网站管理入口</strong><small>仅保留原网址</small></div></div><div class="dialog-copy"><p id="dialog-eyebrow"></p><h2 id="dialog-title"></h2><p id="dialog-description"></p><ul id="dialog-list"></ul><div class="dialog-actions"><a id="dialog-showcase" class="dialog-main" href="#" target="_blank" rel="noopener noreferrer">打开完整展示页 ↗</a><a id="dialog-live" class="dialog-alt" href="#" target="_blank" rel="noopener noreferrer">进入实际前端 ↗</a></div><small id="dialog-note"></small></div></div>
+  </dialog>
+  <script src="site.js?v=10" defer></script>
 </body>
 </html>
