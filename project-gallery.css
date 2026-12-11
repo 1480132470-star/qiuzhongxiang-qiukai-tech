@@ -183,7 +183,7 @@
   .projects-intro>p{margin:5px 0 0;color:#c5d5e4;font-size:.78rem;line-height:1.4}
   .project-switcher{flex:none;gap:6px;margin-bottom:8px}
   .project-switcher button{min-height:39px;padding:6px 5px;border-radius:9px;text-align:center}
-  .project-switcher strong{font-size:clamp(.69rem,3vw,.84rem)}
+  .project-switcher strong{font-size:clamp(.8rem,3vw,.875rem)}
   .project-switcher span{display:none}
   .project-carousel{flex:1;min-height:0;align-items:stretch;gap:12px;padding:0 0 3px;perspective:1100px}
   .project-carousel:after{flex-basis:16px}
@@ -194,8 +194,8 @@
   .project-summary,.project-panel-copy .project-summary{margin:0 0 8px;font-size:.84rem;line-height:1.48}
   .project-result{margin:0 0 9px;font-size:.75rem;line-height:1.48}
   .project-actions{flex-wrap:nowrap;gap:7px;margin-top:10px}
-  .project-actions a{flex:1;min-width:0;min-height:41px;padding:7px 6px;border-radius:9px;font-size:.76rem;white-space:nowrap}
-  .project-footnote{margin:7px 0 0;font-size:.65rem;line-height:1.35}
+  .project-actions a{flex:1;min-width:0;min-height:41px;padding:7px 6px;border-radius:9px;font-size:.875rem;white-space:nowrap}
+  .project-footnote{margin:7px 0 0;font-size:.75rem;line-height:1.35}
   .project-art{order:-1;flex:0 0 clamp(108px,49%,300px);height:auto;min-height:0;max-height:none;border-top:0;border-bottom:1px solid #dbe5ee;border-left:0}
   .art-caption{top:9px;left:10px;padding:3px 7px;font-size:.58rem}
   .project-art-campus{gap:0}
@@ -228,10 +228,10 @@
   .project-art{flex-basis:clamp(92px,30%,140px)}
   .project-panel-copy{padding:9px 12px}
   .project-panel h3{font-size:1.55rem;margin-bottom:3px}
-  .project-summary,.project-panel-copy .project-summary{font-size:.74rem;line-height:1.35;margin-bottom:5px}
+  .project-summary,.project-panel-copy .project-summary{font-size:.82rem;line-height:1.4;margin-bottom:5px}
   .project-result{display:none}
-  .project-actions a{min-height:36px;font-size:.7rem}
-  .project-footnote{font-size:.6rem;margin-top:4px}
+  .project-actions a{min-height:36px;font-size:.875rem}
+  .project-footnote{font-size:.72rem;margin-top:4px}
   .project-controls{margin-top:3px;min-height:17px}
 }
 @media(prefers-reduced-motion:reduce){.project-panel.project-arrive{animation:none}.project-panel{transition:none!important;transform:none!important}}
