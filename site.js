@@ -167,11 +167,11 @@ if (projectCarousel) {
       liveText: '进入线上前端 ↗', note: '线上网站的内容与可用功能以目标网站当前页面为准。'
     },
     portal: {
-      eyebrow: '相关链接 · 管理入口', title: '项目管理平台',
-      description: '这是需要登录的管理平台入口。目前没有可直接展示的公开前端地址，因此这里只提供用途说明与原链接。',
-      points: ['本站保留原平台链接', '这里不展示登录页或后台界面', '有访问权限的用户可以在原平台继续操作'],
-      image: null, showcase: null, live: 'https://q18024253685.webportal.top/portal.jsp',
-      liveText: '在新窗口打开原链接 ↗', note: '如有对应的公开前端网址，可以再补入独立展示页。'
+      eyebrow: '企业场景 · 网站项目', title: '企业网站项目',
+      description: '围绕企业介绍、产品服务和联系渠道，展示网站项目的信息组织思路。',
+      points: ['让访客快速理解业务与服务', '让产品内容更容易被查找', '原平台为授权管理入口，公开前端地址尚未提供'],
+      image: null, showcase: 'showcase/enterprise/index.html', live: 'https://q18024253685.webportal.top/',
+      liveText: '打开原平台（需登录）↗', note: '展示页使用概念示意，不展示后台界面；原平台会按自己的登录状态决定是否直接进入。'
     }
   };
 
@@ -210,7 +210,6 @@ if (projectCarousel) {
       openProject(panel.dataset.projectOpen);
     });
   });
-  document.querySelector('.related-trigger').addEventListener('click', () => openProject('portal'));
   projectDialog.querySelector('.dialog-close').addEventListener('click', () => projectDialog.close());
   projectDialog.addEventListener('click', event => { if (event.target === projectDialog) projectDialog.close(); });
 }
