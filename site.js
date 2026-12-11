@@ -28,6 +28,7 @@ function renderScroll() {
   progress.style.width = `${max > 0 ? scrollY / max * 100 : 0}%`;
   if (!reduceMotion.matches && scrollY < innerHeight * 1.5) {
     hero.style.setProperty('--hero-y', `${Math.min(scrollY, innerHeight)}px`);
+    hero.style.setProperty('--scroll-turn', `${Math.min(scrollY, innerHeight) * .16}deg`);
   }
   scrollFrame = 0;
 }
@@ -43,6 +44,19 @@ if (matchMedia('(hover:hover) and (pointer:fine)').matches && !reduceMotion.matc
     hero.style.setProperty('--pointer-x', `${event.clientX - bounds.left}px`);
     hero.style.setProperty('--pointer-y', `${event.clientY - bounds.top}px`);
   }, { passive: true });
+  const portrait = document.querySelector('.portrait-wrap');
+  const portraitFrame = portrait.querySelector('.portrait-frame');
+  portrait.addEventListener('pointermove', event => {
+    const bounds = portrait.getBoundingClientRect();
+    const x = (event.clientX - bounds.left) / bounds.width - .5;
+    const y = (event.clientY - bounds.top) / bounds.height - .5;
+    portraitFrame.style.setProperty('--tilt-x', `${-y * 12}deg`);
+    portraitFrame.style.setProperty('--tilt-y', `${x * 12}deg`);
+  }, { passive: true });
+  portrait.addEventListener('pointerleave', () => {
+    portraitFrame.style.setProperty('--tilt-x', '0deg');
+    portraitFrame.style.setProperty('--tilt-y', '0deg');
+  });
 }
 
 const revealElements = [...document.querySelectorAll('[data-reveal]')];
