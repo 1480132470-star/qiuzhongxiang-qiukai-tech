@@ -6,11 +6,11 @@ const TAB_ASSET = './assets/ui/tabbar/';
 const img = (name) => `${ASSET}avatar-${name}.png`;
 const icon = (name) => `${ICON_ASSET}${name}.png`;
 const banner = (name) => `${ASSET}banners/${name}.webp`;
-const wallAsset = (name) => `${ASSET}wall/${name}.png`;
-const productAsset = (name) => `${ASSET}products/${name}.png`;
+const wallAsset = (name) => `${ASSET}wall/${name}.webp`;
+const productAsset = (name) => `${ASSET}products/${name}.webp`;
 const homeAsset = (name) => `${ASSET}home-jpg/${name}.jpg`;
-const homeHero = (name) => `${ASSET}home/${name}.png`;
-const wallPageAsset = (name) => `${ASSET}wall-page/${name}.png`;
+const homeHero = (name) => `${ASSET}home/${name}.webp`;
+const wallPageAsset = (name) => `${ASSET}wall-page/${name}.webp`;
 const refSlice = (name) => `./assets/reference-slices/${name}.png`;
 const fallbackProductAssets = ['pad', 'books', 'headset', 'lamp', 'bag', 'camera', 'storage', 'bike-holder'];
 
@@ -141,7 +141,16 @@ function applyImageFallback(imageElement) {
 }
 
 document.addEventListener('error', (event) => {
-  if (event.target?.tagName === 'IMG') applyImageFallback(event.target);
+  const imageElement = event.target;
+  if (imageElement?.tagName !== 'IMG') return;
+  const source = imageElement.currentSrc || imageElement.src || '';
+  if (source.includes('/assets/design-reference/') && /\.webp(?:[?#]|$)/i.test(source) && imageElement.dataset.webpFallbackApplied !== 'true') {
+    imageElement.dataset.webpFallbackApplied = 'true';
+    imageElement.src = source.replace(/\.webp(?=[?#]|$)/i, '.png');
+    event.stopPropagation();
+    return;
+  }
+  applyImageFallback(imageElement);
 }, true);
 
 document.addEventListener('load', (event) => {
@@ -1091,7 +1100,7 @@ function renderWall() {
         <button class="wall-ref-more">更多</button>
       </div>
       <div class="wall-ref-asset wall-ref-banner">
-        <img src="${wallPageAsset('banner')}" alt="春日校园跑活动" />
+        <img src="${wallPageAsset('banner')}" alt="春日校园跑活动" loading="eager" fetchpriority="high" decoding="async" />
         <button class="wall-hotspot wall-banner-join" data-nav="publish"></button>
         <button class="wall-hotspot wall-banner-detail" data-open-post="105"></button>
       </div>
