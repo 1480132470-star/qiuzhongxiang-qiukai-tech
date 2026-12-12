@@ -1,0 +1,27 @@
+.merak-intro{background:radial-gradient(circle at 74% 16%,#203b5c 0,#102b46 45%,#0c2239 100%)}
+.merak-intro h1 em{color:#e7c48c}
+.merak-value{background:radial-gradient(circle at 88% 24%,#e9edf8 0,#f5f7fb 44%,#f4f7f9 100%)}
+.merak-value h2 em{color:#536dc0}
+.merak-visual{display:grid;place-items:center;width:100%}
+.merak-window{display:flex;flex-direction:column;width:100%;max-width:640px;max-height:100%;overflow:hidden;border:1px solid #d6dce5;border-radius:17px;background:#fff;box-shadow:0 27px 60px #06172c6b;transition:transform .2s,box-shadow .2s}
+.merak-visual:hover .merak-window{transform:translateY(-3px);box-shadow:0 32px 68px #06172c77}
+.merak-window-bar{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:12px;flex:none;height:31px;padding:5px 12px;border-bottom:1px solid #e5e8ed;background:#f5f6f8;color:#75849a;font-size:.66rem;letter-spacing:.02em}
+.merak-dots{display:inline-flex;gap:5px}.merak-dots i{width:6px;height:6px;border-radius:50%;background:#adb7c4}
+.merak-window picture{display:contents}
+.merak-window img{width:100%;max-height:min(56vh,540px);height:auto;object-fit:cover;object-position:top}
+.merak-case-window{border-color:#d7dfeb;box-shadow:0 24px 50px #24447330}
+.merak-case-window img{transform:scale(1.18);transform-origin:center bottom}
+.merak-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:21px}
+.merak-pills span{padding:7px 11px;border:1px solid #cbd5e6;border-radius:999px;background:#fff;color:#2b4668;font-size:.75rem;font-weight:750}
+@media(max-width:760px){
+  .merak-intro .panel-inner,.merak-value .panel-inner{grid-template-rows:auto minmax(0,1fr)}
+  .merak-visual{height:100%;min-height:0}
+  .merak-window{height:100%;min-height:0;border-radius:12px}
+  .merak-window-bar{height:25px;padding:4px 8px;font-size:.55rem}
+  .merak-window img{width:100%;height:calc(100% - 25px);max-height:none;object-fit:cover;object-position:center 50%}
+  .merak-case-window img{object-position:center bottom;transform:scale(1.18);transform-origin:center bottom}
+  .merak-pills{gap:5px;margin-top:10px}.merak-pills span{padding:5px 8px;font-size:.65rem}
+}
+@media(max-width:360px){.merak-pills{gap:4px}.merak-pills span{padding:4px 7px;font-size:.6rem}.merak-intro .lead,.merak-value .lead{font-size:.82rem}.merak-case-window img{transform:none;object-fit:contain;object-position:center;background:#fff}}
+@media(min-width:761px){.merak-value h2{font-size:clamp(2.8rem,3.5vw,3.5rem)}}
+@media(max-height:620px) and (max-width:760px){.merak-pills{margin-top:7px}.merak-window-bar{height:21px}.merak-window img{height:calc(100% - 21px)}}
