@@ -5,7 +5,7 @@ const ICON_ASSET = './assets/ui/icons/';
 const TAB_ASSET = './assets/ui/tabbar/';
 const img = (name) => `${ASSET}avatar-${name}.png`;
 const icon = (name) => `${ICON_ASSET}${name}.png`;
-const banner = (name) => `${ASSET}banners/${name}.png`;
+const banner = (name) => `${ASSET}banners/${name}.webp`;
 const wallAsset = (name) => `${ASSET}wall/${name}.png`;
 const productAsset = (name) => `${ASSET}products/${name}.png`;
 const homeAsset = (name) => `${ASSET}home-jpg/${name}.jpg`;
@@ -937,7 +937,8 @@ function render() {
     publishNotice: renderPublishNotice
   };
   try {
-    app.innerHTML = (map[state.route] || renderHome)();
+    const routeMarkup = (map[state.route] || renderHome)();
+    app.innerHTML = routeMarkup.replace(/<img\b(?![^>]*\bloading=)/gi, '<img loading="lazy" decoding="async"');
     const currentDataError = routeDataError(state.route) || state.dataError;
     if (currentDataError && !['login'].includes(state.route)) {
       app.querySelector('.page')?.insertAdjacentHTML('afterbegin', `<button class="api-error-banner" data-retry-sync><strong>真实数据暂时不可用</strong><span>${h(currentDataError)} · 点击重试</span></button>`);
@@ -999,7 +1000,7 @@ function renderHome() {
       </div>
       <section class="home-v3-banner" aria-label="Banner 轮播">
         <div class="banner-track" style="transform: translate3d(-${state.bannerIndex * 100}%, 0, 0)">
-          ${homeBanners.map((b, i) => `<div class="banner-slide ${i === 0 ? 'goose-banner-slide' : ''}" data-banner-slide="${i}" data-nav="${b.nav}"${b.channel ? ` data-wall-channel="${b.channel}"` : ''}><img src="${b.img}" alt="${b.alt}" draggable="false" />${i === 0 ? `<div class="goose-banner-copy"><em>${activeTheme.label}</em><strong>${activeTheme.greeting}</strong><span>和鹅同学一起逛逛</span></div>` : ''}</div>`).join('')}
+          ${homeBanners.map((b, i) => `<div class="banner-slide ${i === 0 ? 'goose-banner-slide' : ''}" data-banner-slide="${i}" data-nav="${b.nav}"${b.channel ? ` data-wall-channel="${b.channel}"` : ''}><img src="${b.img}" alt="${b.alt}" draggable="false" loading="eager" decoding="async"${i === 0 ? ' fetchpriority="high"' : ''}${b.img.endsWith('.webp') ? ` onerror="this.onerror=null;this.src='${b.img.replace('.webp', '.png')}'"` : ''} />${i === 0 ? `<div class="goose-banner-copy"><em>${activeTheme.label}</em><strong>${activeTheme.greeting}</strong><span>和鹅同学一起逛逛</span></div>` : ''}</div>`).join('')}
         </div>
         <div class="banner-dots" aria-label="轮播指示器">
           ${homeBanners.map((b, i) => `<button class="banner-dot${i === state.bannerIndex ? ' active' : ''}" data-banner-dot="${i}" aria-label="第 ${i + 1} 张"></button>`).join('')}

@@ -11,10 +11,11 @@
 .project-switcher strong{font-size:1rem;line-height:1.3;white-space:nowrap}
 .project-switcher span{color:#b6c9db;font-size:.84rem;line-height:1.35;text-align:right}
 .project-switcher button[aria-pressed="true"] span{color:#526b83}
-.project-carousel{position:relative;display:flex;gap:20px;padding:4px 0 12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-inline:contain;cursor:grab}
+.project-carousel{position:relative;display:flex;gap:20px;padding:4px 0 12px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:auto;touch-action:pan-y;scrollbar-width:none;overscroll-behavior-inline:contain;cursor:grab}
 .project-carousel img{user-select:none;-webkit-user-drag:none}
 .project-carousel::-webkit-scrollbar{display:none}
 .project-carousel.dragging{cursor:grabbing;scroll-snap-type:none;user-select:none}
+.project-carousel.dragging .project-panel{transition:none}
 .project-carousel:after{flex:0 0 6%;content:""}
 .project-panel{position:relative;display:grid;grid-template-columns:minmax(0,.93fr) minmax(0,1.07fr);flex:0 0 94%;min-width:0;min-height:560px;overflow:hidden;border:1px solid #d7e2ec;border-radius:23px;background:#f8fafc;color:#102844;box-shadow:0 20px 42px rgba(0,6,21,.16);scroll-snap-align:start;cursor:pointer;transition:border-color .16s,box-shadow .16s,transform .16s}
 .project-panel:hover{border-color:#dfba7b;box-shadow:0 25px 55px rgba(0,6,21,.26)}
@@ -160,7 +161,7 @@
 @media(prefers-reduced-motion:reduce){.project-carousel{scroll-behavior:auto}.project-switcher button,.project-panel,.project-phone-preview,.dustech-window,.project-actions a,.project-controls button,.project-quicklinks a,.project-dialog[open]{transition:none;animation:none}}
 
 /* Each project has one brief purpose and two clear destinations. */
-.project-panel{cursor:default}
+.project-panel{cursor:pointer}
 .project-result{max-width:510px;margin:0 0 28px;color:#597087;font-size:.96rem;line-height:1.7}
 .project-panel-copy{justify-content:center}
 .project-panel-copy .project-summary{margin-bottom:10px}
@@ -168,11 +169,11 @@
 .project-actions a{min-width:148px;text-align:center;text-decoration:none}
 .project-controls span{color:#a9bfd2;font-size:.8rem;letter-spacing:.03em}
 @keyframes project-cube-arrive{
-  0%{opacity:.74;filter:brightness(.92);transform:perspective(1100px) rotateY(-14deg) scale(.96)}
-  62%{opacity:1;filter:brightness(1.04);transform:perspective(1100px) rotateY(3deg) scale(1.012)}
-  100%{opacity:1;filter:brightness(1);transform:perspective(1100px) rotateY(0) scale(1)}
+  0%{opacity:.82;transform:perspective(1100px) rotateY(-10deg) scale(.98)}
+  65%{opacity:1;transform:perspective(1100px) rotateY(2deg) scale(1.005)}
+  100%{opacity:1;transform:perspective(1100px) rotateY(0) scale(1)}
 }
-.project-panel.project-arrive{animation:project-cube-arrive .42s cubic-bezier(.2,.85,.26,1) both}
+.project-panel.project-arrive{animation:project-cube-arrive .24s cubic-bezier(.2,.85,.26,1) both}
 
 @media(max-width:700px){
   .projects{height:100svh;min-height:560px;padding:76px 0 12px;scroll-margin-top:0}

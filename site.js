@@ -70,18 +70,17 @@ if (projectCarousel) {
   const count = document.querySelector('.project-count');
   let active = 0;
   let frame = 0;
+  let suppressClick = false;
 
-  function updateProject(index, shouldScroll = false) {
+  function updateProject(index, shouldScroll = false, animate = true) {
     const previous = active;
     active = Math.max(0, Math.min(panels.length - 1, index));
     tabs.forEach((tab, tabIndex) => tab.setAttribute('aria-pressed', String(tabIndex === active)));
     count.textContent = `${active + 1} / ${panels.length}`;
     if (shouldScroll) {
-      const panel = panels[active];
-      const left = panel.getBoundingClientRect().left - projectCarousel.getBoundingClientRect().left + projectCarousel.scrollLeft;
-      projectCarousel.scrollTo({ left, behavior: 'instant' });
+      projectCarousel.scrollTo({ left: panels[active].offsetLeft, behavior: 'auto' });
     }
-    if (previous !== active && !reduceMotion.matches) {
+    if (previous !== active && animate && !reduceMotion.matches) {
       const panel = panels[active];
       panel.classList.remove('project-arrive');
       void panel.offsetWidth;
@@ -90,24 +89,35 @@ if (projectCarousel) {
   }
 
   function renderCarousel() {
-    const bounds = projectCarousel.getBoundingClientRect();
-    const center = bounds.left + bounds.width / 2;
+    const width = Math.max(projectCarousel.clientWidth, 1);
+    const center = projectCarousel.scrollLeft + width / 2;
     let nearest = 0;
     let distance = Infinity;
     panels.forEach((panel, index) => {
-      const rect = panel.getBoundingClientRect();
-      const offset = (rect.left + rect.width / 2 - center) / Math.max(bounds.width, 1);
+      const offset = (panel.offsetLeft + panel.offsetWidth / 2 - center) / width;
       const amount = Math.min(1, Math.abs(offset));
       panel.style.setProperty('--card-turn', `${Math.max(-15, Math.min(15, -offset * 13))}deg`);
       panel.style.setProperty('--card-scale', String(1 - amount * .055));
       if (amount < distance) { distance = amount; nearest = index; }
     });
-    updateProject(nearest);
+    updateProject(nearest, false, false);
     frame = 0;
   }
   function queueRender() { if (!frame) frame = requestAnimationFrame(renderCarousel); }
 
   tabs.forEach((tab, index) => tab.addEventListener('click', () => updateProject(index, true)));
+  projectCarousel.addEventListener('click', event => {
+    if (suppressClick) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      suppressClick = false;
+      return;
+    }
+    const panel = event.target.closest('.project-panel');
+    if (panel && !event.target.closest('a, button') && panel.dataset.showcaseUrl) {
+      location.assign(panel.dataset.showcaseUrl);
+    }
+  }, true);
   projectCarousel.addEventListener('keydown', event => {
     if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
     event.preventDefault();
@@ -118,22 +128,37 @@ if (projectCarousel) {
 
   let drag = null;
   projectCarousel.addEventListener('pointerdown', event => {
-    if (event.pointerType !== 'mouse' || event.target.closest('a, button')) return;
-    drag = { x: event.clientX, left: projectCarousel.scrollLeft, moved: false };
+    if (!event.isPrimary || (event.pointerType === 'mouse' && event.button !== 0)) return;
+    drag = { id: event.pointerId, x: event.clientX, y: event.clientY, left: projectCarousel.scrollLeft, index: active, locked: false };
   });
   projectCarousel.addEventListener('pointermove', event => {
-    if (!drag) return;
-    if (!drag.moved && Math.abs(event.clientX - drag.x) > 6) {
-      drag.moved = true;
+    if (!drag || event.pointerId !== drag.id) return;
+    const dx = event.clientX - drag.x;
+    const dy = event.clientY - drag.y;
+    if (!drag.locked && Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy) * 1.1) {
+      drag.locked = true;
       projectCarousel.setPointerCapture(event.pointerId);
       projectCarousel.classList.add('dragging');
     }
-    if (!drag.moved) return;
-    projectCarousel.scrollLeft = drag.left - (event.clientX - drag.x);
+    if (!drag.locked) return;
+    projectCarousel.scrollLeft = drag.left - dx;
+    if (event.cancelable) event.preventDefault();
   });
-  function endDrag() {
+  function endDrag(event) {
+    if (!drag || event.pointerId !== drag.id) return;
+    const completed = event.type === 'pointerup' && drag.locked;
+    const distance = event.clientX - drag.x;
+    const startIndex = drag.index;
     drag = null;
     projectCarousel.classList.remove('dragging');
+    if (completed) {
+      suppressClick = true;
+      setTimeout(() => { suppressClick = false; }, 80);
+      const threshold = 30;
+      const step = Math.abs(distance) >= threshold ? (distance < 0 ? 1 : -1) : 0;
+      updateProject(startIndex + step, true);
+      queueRender();
+    }
   }
   projectCarousel.addEventListener('pointerup', endDrag);
   projectCarousel.addEventListener('pointercancel', endDrag);
